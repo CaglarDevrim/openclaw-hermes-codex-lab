@@ -17,3 +17,32 @@ export function normalizeTicket(ticket) {
     requiresHumanApproval: Boolean(ticket.requiresHumanApproval),
   };
 }
+
+export function buildIncidentSummary(tickets) {
+  if (!Array.isArray(tickets)) {
+    throw new TypeError("Tickets must be an array.");
+  }
+
+  const summary = {
+    total: tickets.length,
+    byUrgency: {
+      critical: 0,
+      high: 0,
+      medium: 0,
+      low: 0,
+    },
+    humanReviewIds: [],
+  };
+
+  for (const ticket of tickets) {
+    const normalizedTicket = normalizeTicket(ticket);
+    summary.byUrgency[normalizedTicket.urgency] += 1;
+
+    if (normalizedTicket.requiresHumanApproval) {
+      summary.humanReviewIds.push(normalizedTicket.id);
+    }
+  }
+
+  summary.humanReviewIds.sort();
+  return summary;
+}
