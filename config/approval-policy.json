@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "actions": {
+    "read_project_files": "automatic",
+    "classify_support_request": "automatic",
+    "codex_read_only": "automatic",
+    "codex_workspace_write": "confirm",
+    "git_commit": "confirm",
+    "git_push": "confirm",
+    "send_external_message": "confirm",
+    "deploy": "confirm",
+    "spend_money": "confirm",
+    "delete_files": "confirm"
+  }
+}

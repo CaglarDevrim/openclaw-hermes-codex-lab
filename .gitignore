@@ -1,0 +1,35 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+
+# Agent state and authentication
+.hermes/
+.openclaw/
+.codex/
+auth.json
+auth-profiles.json
+openclaw-agent.sqlite*
+
+# OpenClaw-generated workspace state; keep only the lab role contract.
+openclaw-workspace/*
+!openclaw-workspace/AGENTS.md
+
+# Runtime output
+data/
+logs/
+tmp/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Dependencies and editor files
+node_modules/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
