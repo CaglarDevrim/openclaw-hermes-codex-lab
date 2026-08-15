@@ -27,9 +27,11 @@ flowchart TD
 
 They solve different problems. OpenClaw keeps messaging channels out of the orchestration logic. Hermes owns planning and memory. Codex receives only coding tasks and works inside an explicitly allowed Git repository. Clear ownership prevents three general-purpose agents from competing for the same job.
 
-## First vertical slice
+## Working vertical slices
 
-The first demo accepts a support request, classifies it, creates an action plan, and sends the result back to Telegram. A later demo asks Hermes to delegate a safe change in a disposable sample repository to Codex.
+The local OpenClaw gateway can route a request to Hermes, and Hermes can call the deterministic support-ticket MCP tool. Telegram delivery is the remaining channel step.
+
+The coding demo is verified end to end: Hermes selected its Codex skill, delegated a narrowly scoped repository change with `workspace-write`, checked the resulting diff, and reran the repository test command. Codex changed only the two allowed sample files, and all 12 tests passed.
 
 ## Security baseline
 

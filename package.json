@@ -5,15 +5,12 @@
   "description": "An isolated learning lab for OpenClaw, Hermes Agent, and Codex orchestration.",
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "check": "node --test",
     "doctor": "node src/doctor.mjs",
     "mcp:start": "node src/mcp-server.mjs",
     "hermes:health": "node src/hermes-client.mjs health",
     "hermes:ask": "node src/hermes-client.mjs ask"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.26.0",
-    "zod": "^4.3.6"
   },
   "engines": {
     "node": ">=20"

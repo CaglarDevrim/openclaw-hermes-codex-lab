@@ -38,6 +38,19 @@ Codex yalnızca depo analizi, kod değişikliği, test, hata ayıklama ve diff h
 5. Codex yalnızca izin verilen örnek depoda değişiklik yapar ve testleri çalıştırır.
 6. Hermes sonucu ve diff özetini Telegram'a yollar.
 
+Yerel prova tamamlandı: Hermes Codex becerisini seçti, Codex'e yalnız iki örnek dosyada değişiklik yapma yetkisi verdi, değişiklik kapsamını kontrol etti ve 12 testin tamamını yeniden çalıştırdı. Telegram adımı kanal bağlantısından sonra aynı akışın giriş ve çıkış yüzeyi olacak.
+
+## Bugünkü temel ders
+
+Çok ajanlı sistem, aynı modele farklı isimler vermek değildir. Buradaki iş bölümü gözlemlenebilir:
+
+- OpenClaw mesajı taşır ve kanal kurallarını uygular.
+- Hermes görevin türünü belirler, aracı seçer ve sonucu denetler.
+- MCP aracı kanıta dayalı, yapılandırılmış sınıflandırma üretir.
+- Codex yalnız kod görevini depo ve yetki sınırları içinde gerçekleştirir.
+
+Bir sonraki adımda aynı zinciri Telegram'dan tetikleyip eşleştirme ve kullanıcı izin listesini doğrulayacağız.
+
 ## Başarı ölçütü
 
 Sistem bir kez yanıt verdiğinde tamamlanmış sayılmayacak. Her senaryoyu en az üç farklı girdiyle tekrar çalıştıracağız; beklenen araç seçimini, çıktıyı ve hata davranışını kaydedeceğiz.
