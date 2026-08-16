@@ -49,7 +49,15 @@ Yerel prova tamamlandı: Hermes Codex becerisini seçti, Codex'e yalnız iki ör
 - MCP aracı kanıta dayalı, yapılandırılmış sınıflandırma üretir.
 - Codex yalnız kod görevini depo ve yetki sınırları içinde gerçekleştirir.
 
-Bir sonraki adımda aynı zinciri Telegram'dan tetikleyip eşleştirme ve kullanıcı izin listesini doğrulayacağız.
+## Tamamlanan Telegram doğrulaması
+
+Telegram üzerinden gönderilen kritik giriş kesintisi talebi şu zinciri başarıyla çalıştırdı:
+
+`Telegram -> OpenClaw -> Hermes -> MCP aracı -> Hermes -> Telegram`
+
+Yanıtta kategori, önem seviyesi, kanıtlar, yönlendirme, güven skoru ve insan onayı alanları görüldü. Ardından ilk eşleştirme politikası yalnız onaylanan sayısal Telegram kullanıcı kimliğine izin veren kalıcı listeye çevrildi; grup erişimi kapalı bırakıldı.
+
+Bir sonraki öğrenme adımı, Telegram'dan güvenli bir örnek kod görevi gönderip Hermes'in Codex'i yalnız izin verilen depo ve dosya kapsamıyla çağırdığını tekrar gözlemlemektir.
 
 ## Başarı ölçütü
 

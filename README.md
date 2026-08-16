@@ -29,7 +29,7 @@ They solve different problems. OpenClaw keeps messaging channels out of the orch
 
 ## Working vertical slices
 
-The local OpenClaw gateway can route a request to Hermes, and Hermes can call the deterministic support-ticket MCP tool. Telegram delivery is the remaining channel step.
+The Telegram vertical slice is verified end to end. A private Telegram message reached the isolated OpenClaw gateway, Hermes selected the deterministic support-ticket MCP tool, and the evidence-backed result returned through the bot. Direct messages are restricted to an explicit numeric user allowlist, and group access is disabled.
 
 The coding demo is verified end to end: Hermes selected its Codex skill, delegated a narrowly scoped repository change with `workspace-write`, checked the resulting diff, and reran the repository test command. Codex changed only the two allowed sample files, and all 12 tests passed.
 
@@ -48,5 +48,9 @@ The coding demo is verified end to end: Hermes selected its Codex skill, delegat
 `scripts/configure-hermes-api.ps1` generates a high-entropy local API secret,
 stores the Hermes copy outside this repository, and exposes only a user-level
 environment variable for local clients. The script never prints the secret.
+
+After the first Telegram pairing, `scripts/lock-telegram-to-user.ps1` replaces
+pairing mode with a numeric user allowlist. It accepts the user ID as a runtime
+parameter and does not store it in the repository.
 
 See [docs/LEARNING_GUIDE_TR.md](docs/LEARNING_GUIDE_TR.md) for the guided learning path.
